@@ -1,0 +1,220 @@
+@import url("https://fonts.googleapis.com/css2?family=Boldonse&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&family=Michroma&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Variables for easy customization */
+:root {
+  --primary-font: "Boldonse", sans-serif;
+  --secondary-font: "Bodoni Moda", serif;
+  --primary-color: #e0e0e0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  color: var(--primary-color);
+  font-family: "Barlow", sans-serif;
+  overflow-x: hidden;
+}
+
+/* ---------- Liquid glass (navbar) ---------- */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ---------- Aurora background ---------- */
+.aurora-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.aurora-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Preview modal ---------- */
+@keyframes modal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-pop {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes aurora-slide {
+  to { background-position: 200% 0; }
+}
+
+.modal-backdrop {
+  animation: modal-fade 0.25s ease-out both;
+}
+
+.modal-panel {
+  animation: modal-pop 0.45s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.modal-code {
+  animation: modal-fade 0.3s ease-out both;
+}
+
+/* Slim themed scrollbars for code blocks / modal body */
+.code-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.code-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+.code-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* ---------- Footer ---------- */
+/* Giant wordmark with a flowing aurora gradient */
+.aurora-wordmark {
+  background: linear-gradient(
+    90deg,
+    #7cff67,
+    #b497cf,
+    #5227ff,
+    #b497cf,
+    #7cff67
+  );
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: wordmark-flow 8s linear infinite;
+}
+
+@keyframes wordmark-flow {
+  to { background-position: 300% 0; }
+}
+
+/* Donate button: spinning aurora border + soft pulsing glow */
+.donate-glow {
+  background: conic-gradient(
+    from var(--donate-angle, 0deg),
+    #7cff67,
+    #b497cf,
+    #5227ff,
+    #7cff67
+  );
+  animation: donate-spin 3.5s linear infinite,
+    donate-pulse 2.4s ease-in-out infinite;
+}
+
+@property --donate-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes donate-spin {
+  to { --donate-angle: 360deg; }
+}
+
+@keyframes donate-pulse {
+  0%, 100% { box-shadow: 0 0 18px rgba(124, 255, 103, 0.25), 0 0 40px rgba(82, 39, 255, 0.2); }
+  50% { box-shadow: 0 0 30px rgba(124, 255, 103, 0.45), 0 0 70px rgba(82, 39, 255, 0.4); }
+}
+
+.donate-heart {
+  animation: heartbeat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: scale(1); }
+  10% { transform: scale(1.25); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.18); }
+}
+
+/* ---------- Donate page: coffee steam ---------- */
+.steam {
+  position: absolute;
+  top: -6px;
+  width: 4px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent);
+  filter: blur(1px);
+  opacity: 0;
+  animation: steam-rise 1.8s ease-out infinite;
+}
+
+@keyframes steam-rise {
+  0% { transform: translateY(6px) scaleY(0.6); opacity: 0; }
+  30% { opacity: 0.7; }
+  100% { transform: translateY(-14px) scaleY(1.2); opacity: 0; }
+}
+
+/* ---------- Spotlight reveal ---------- */
+.spotlight-reveal {
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-r: 0px;
+}
+
+.spotlight-reveal .spotlight-layer {
+  -webkit-mask-image: radial-gradient(
+    circle var(--spot-r) at var(--spot-x) var(--spot-y),
+    #000 0%,
+    #000 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--spot-r) at var(--spot-x) var(--spot-y),
+    #000 0%,
+    #000 55%,
+    transparent 100%
+  );
+}
